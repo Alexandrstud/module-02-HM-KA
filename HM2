@@ -1,0 +1,97 @@
+// --- DRY (Don't Repeat Yourself) ---
+// Параметризованный метод для логирования, избегаем дублирования:
+public enum LogLevel
+{
+    Error,
+    Warning,
+    Info
+}
+
+public void Log(LogLevel level, string message)
+{
+    Console.WriteLine($"{level.ToString().ToUpper()}: {message}");
+}
+
+// Общая конфигурация для подключения к БД:
+public static class Config
+{
+    public static string ConnectionString => "Server=myServer;Database=myDb;User Id=myUser;Password=myPass;";
+}
+
+public class DatabaseService
+{
+    public void Connect()
+    {
+        string connectionString = Config.ConnectionString;
+        // Логика подключения к базе данных
+    }
+}
+
+public class LoggingService
+{
+    public void Log(string message)
+    {
+        string connectionString = Config.ConnectionString;
+        // Логика записи лога в базу данных
+    }
+}
+
+// --- KISS (Keep It Simple, Stupid) ---
+// Простая реализация без лишнего вложения:
+public void ProcessNumbers(int[] numbers)
+{
+    if (numbers == null || numbers.Length == 0)
+        return;
+
+    foreach (var number in numbers)
+        if (number > 0)
+            Console.WriteLine(number);
+}
+
+// Простая печать положительных чисел без LINQ:
+public void PrintPositiveNumbers(int[] numbers)
+{
+    if (numbers == null)
+        return;
+
+    foreach (var number in numbers)
+        if (number > 0)
+            Console.WriteLine(number);
+}
+
+// Без избыточных исключений:
+public int Divide(int a, int b)
+{
+    if (b == 0)
+        return 0;
+
+    return a / b;
+}
+
+// --- YAGNI (You Aren't Gonna Need It) ---
+// Класс User только с необходимыми свойствами и методами:
+public class User
+{
+    public string Name { get; set; }
+    public string Email { get; set; }
+    // Только нужные свойства и методы:
+}
+
+// Класс FileReader только с необходимым функционалом:
+public class FileReader
+{
+    public string ReadFile(string filePath)
+    {
+        // Простая логика чтения файла
+        return System.IO.File.ReadAllText(filePath);
+    }
+}
+
+// Класс ReportGenerator только с одним (требуемым) методом:
+public class ReportGenerator
+{
+    public void GeneratePdfReport()
+    {
+        // Генерация PDF отчета
+    }
+}
